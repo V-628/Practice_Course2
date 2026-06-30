@@ -1,0 +1,5 @@
+indicator_id,indicator_title,topic_or_course_id,topic_or_course_title
+ind_commit,Атомарный commit,topic_git,Тема 1: Git
+ind_tests,Пишет тесты,topic_tests,Тема 2: Tests
+ind_slove,Объясняет решение,topic_api,Тема 3: API
+ind_dugfix,Исправляет ошибку,topic_git,Тема 1: Git
