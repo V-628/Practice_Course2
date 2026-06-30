@@ -1,0 +1,113 @@
+name: skill-matrix
+title: Skill Matrix
+type: learner-side
+status: proposed-mvp
+
+problem: >
+Учащийся и наставник видят разрозненные результаты работы, но не видят
+прозрачной связи между конкретными свидетельствами и индикаторами
+компетенций
+в контексте курса или темы. Из-за этого прогресс трудно обсуждать, а
+пробелы
+трудно замечать вовремя.
+hypothesis: >
+Если каждая оценка в матрице навыков ведет к конкретным свидетельствам
+с объяснением, почему они закрывают индикатор компетенции, то учащиеся и
+наставники будут больше доверять системе, чаще использовать матрицу в
+обсуждении прогресса и чаще выбирать следующую практику на основе
+выявленных пробелов.
+primary_user: learner
+inputs:
+- name: indicators
+format: csv|json|yaml
+minimal_fields:
+- indicator_id
+- indicator_title
+- topic_or_course_id
+- topic_or_course_title
+source: Course config or competency registry
+- name: evidence_records
+format: json|jsonl|csv
+minimal_fields:
+- actor
+- action
+- object
+- timestamp
+- context
+- evidence_link
+- summary
+- proposed_indicator_id
+- confidence
+source: Progressor, Test-gen, Experiment-gen, Guide
+- name: reviews
+format: csv|json
+
+
+minimal_fields:
+- evidence_id
+- indicator_id
+- decision
+- reviewer
+- reviewed_at
+source: mentor or teacher review
+outputs:
+- name: skill_matrix_view
+format: html
+description: >
+Матрица "индикатор × тема/курс" с карточками evidence и кратким
+объяснением связи.
+- name: matrix_snapshot
+format: json|csv
+description: Машиночитаемый снапшот статусов ячеек и связанных
+evidence_ids.
+- name: audit_events
+format: jsonl
+description: >
+События просмотра, ручного подтверждения и экспорта матрицы.
+primary_interface: cli
+optional_interfaces:
+- file-folder
+- read-only-rest-api
+integrations:
+incoming:
+- Progressor
+- Test-gen
+- Experiment-gen
+- Guide
+outgoing:
+- Evidence Locker
+- Nextcloud
+optional_external:
+- Git
+- OpenProject
+- Redmine
+- xAPI-like LRS
+mvp_scope: >
+Один курс или учебный поток, две оси матрицы, статусы "пробел / слабое /
+n свид.",
+карточка evidence по клику или наведению, импорт из 1–2 источников,
+ручное подтверждение наставником низкоуверенных связей, экспорт HTML и
+JSON.
+field_trial: >
+Пилот на 8–15 учащихся и 1 наставнике в течение 2 недель в одном
+проектно-учебном модуле с темами Git, Tests и API. Наблюдаются открытия
+карточек evidence, ручные подтверждения и действия по закрытию пробелов.
+skill-matrix.md 2026-06-26
+
+
+success_metrics:
+quantitative:
+- Доля непустых ячеек в пилотной матрице
+- Доля ячеек, из которых открывали evidence-card
+- Доля evidence-связей, подтвержденных наставником без полной переписки
+- Доля учащихся, закрывших хотя бы один пробел после просмотра матрицы
+qualitative:
+- Учащийся понимает, почему ячейка имеет такой статус
+- Наставник считает обсуждение прогресса более предметным
+- Автор курса видит системные пробелы в порождении evidence
+risks:
+- Ложное сопоставление evidence и skill indicator
+- Недостаток или фрагментарность evidence
+- Восприятие модуля как инструмента слежения
+- Нестабильные ссылки на внешние evidence
+- Утечка приватных данных через экспорт и логи
