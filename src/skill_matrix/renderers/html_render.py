@@ -37,4 +37,27 @@ def render_to_html(topics, matrix, output_path="matrix.html"):
             else:
                 tooltip_content = "<div class='tooltip-cards'><div class='evidence-card'>Evidence is none</div></div>"
             
-            
+            rows_html += f"""
+            <td class="matrix-cell {cell['css_class']}">
+                {cell['status_text']}
+                <div class="tooltip-container">{tooltip_content}</div>
+            </td>
+            """
+            rows_html += "</tr>"
+    html_template = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <style>
+            body {{padding: 20px; }}
+            table {{border-collapse: collapse; width: 100%; }}
+            th, td {{border: 1px solid #ccc; padding: 12px; position: relative; }}
+            .empty {{ color: gray; }} .weak {{ color:orange;}} .filled {{color:green; }}
+            .tooltip-container {{ display: none; position: absolute; background: white; border:1 px solid #000; padding:10px; whdth: 350px; z-index: 10; font-weight: normal; }}
+            .matrix-cell:hover .tooltip-container {{display: block; }}
+            .card-header {{border-bottom:1px dashed #ccc; padding-bottom:5px; margin-bottom: 5px; color: black; }}
+            .card_body {{color: #cc0033; }}
+            .card-body strong {{color: #333;}}
+        </style>
+    </head>
