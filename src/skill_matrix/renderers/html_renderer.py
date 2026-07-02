@@ -7,7 +7,7 @@ def render_to_html(topics, matrix, output_path="matrix.html"):
 
     rows_html = ""
     for indicator_title, topics_data in matrix.items():
-        rows_html += f"<tr><td class='indicator-title'>{indicator_title}</td>"
+        rows_html += f"<tr><td class='indicator-title'><strong>{indicator_title}</strong></td>"
 
         for topic_id in topics.keys():
             cell = topics_data[topic_id]
@@ -63,7 +63,7 @@ def render_to_html(topics, matrix, output_path="matrix.html"):
     </head>
     <body>
         <h2>Skill-Matrix module(MVP)</h2>
-        <table><tr><t>Indicator competition</th>{headers_html}</tr>{rows_html}</table>
+        <table><thead><tr><th>Indicator competition</th>{headers_html}</tr><thead><tbody>{rows_html}<tbody></table>
     </body>
     </html>
     """
