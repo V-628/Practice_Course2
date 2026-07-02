@@ -3,7 +3,7 @@ def build_matrix_data(indicators, evidences):
     for ind in indicators:
         topics[ind['topic_or_course_id']] = ind['topic_or_course_title']
 
-    indicator_titles = sorted(list(set(i['indicator_title'] for i indicators)))
+    indicator_titles = sorted(list(set(i['indicator_title'] for i in indicators)))
 
     matrix = {}
     for title in indicator_titles:

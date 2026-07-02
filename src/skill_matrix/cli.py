@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 
 from src.skill_matrix.loaders.file_loader import load_indicators, load_evidence
-from src.skill_matrix.mappers.matrix_mapper import buil_matrix_data
+from src.skill_matrix.mappers.matrix_mapper import build_matrix_data
 
 def main():
     print('Test start Skill_matrix core')
@@ -18,9 +18,9 @@ def main():
     # Тест загрузчиков
     try:
         indicators = load_indicators(csv_path)
-        evidances = load_evidences(json_path)
+        evidences = load_evidence(json_path)
         print(f"Succsesfull loading indicators: {len(indicators)}")
-        print(f"Succsesfull loading evidence: {len(evidence)}")
+        print(f"Succsesfull loading evidence: {len(evidences)}")
     except Exception as e:
         print(f"Loading error: {e}")
         return
