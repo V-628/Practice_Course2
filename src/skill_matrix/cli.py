@@ -25,6 +25,20 @@ def main():
         print(f"Loading error: {e}")
         return
 
+    print("Data grouping")
+    topics, matrix = build_matrix_data(indicators, evidences)
+
+    print("Result mapping")
+    for indicator_title, topics_data in matrix.items():
+        print(f"Skill: {indicator_title}")
+        for topic_id, cell in topics_data.items():
+            topic_title = topics[topic_id]
+            print(f"| Topic: {topic_title} | Status: {cell['status_text']} | Evidence: {len(cell['evidences'])}")
+
+if __name__ == "__main__":
+    main()
+
+
 
     
 
