@@ -61,3 +61,13 @@ def render_to_html(topics, matrix, output_path="matrix.html"):
             .card-body strong {{color: #333;}}
         </style>
     </head>
+    <body>
+        <h2>Skill-Matrix module(MVP)</h2>
+        <table><tr><t>Indicator competition</th>{headers_html}</tr>{rows_html}</table>
+    </body>
+    </html>
+    """
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(html_template)
+    print(f"Visualization saved succsessfully in : {os.path.abspath(output_path)}")
