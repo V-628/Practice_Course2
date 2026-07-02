@@ -1,0 +1,13 @@
+[{
+"actor": "student_0",
+"indicator_title": "Пишет тесты",
+"course": "Культура разработки",
+"action": "commit",
+"evidence_link": "path",
+"sumary": "Добавлен тест на пустой ввод",
+"why_it_fit": "Проверен нестандартный сценарий",
+"confidence": "Высокая",
+"confirmed_by": "Наставник / Система",
+"topic_id": "topic_tests",
+"proposed_indicator_id": "ind_tests"
+}]
