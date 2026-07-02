@@ -26,7 +26,7 @@ def render_to_html(topics, matrix, output_path="matrix.html"):
                             <strong>Evidence: </strong><br>
                             - Source: {ev.get('action', 'action')}<br>
                             - Link: <span class='link'>{ev.get('evidence_link', '#')}</span><br>
-                            - What did do: {ev.det('summary', '')}<br>
+                            - What did do: {ev.get('summary', '')}<br>
                             - Why is it: {ev.get('why_it_fist', '')}<br>
                             - Confidence: {ev.get('confidence', '')}<br>
                             - Confirmed by: {ev.get('confirmed_by', '')}
