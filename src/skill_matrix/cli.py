@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../.
 
 from src.skill_matrix.loaders.file_loader import load_indicators, load_evidence
 from src.skill_matrix.mappers.matrix_mapper import build_matrix_data
+from src.skill_matrix.renderers.html_renderer import render_to_html
 
 def main():
     print('Test start Skill_matrix core')
@@ -34,6 +35,9 @@ def main():
         for topic_id, cell in topics_data.items():
             topic_title = topics[topic_id]
             print(f"| Topic: {topic_title} | Status: {cell['status_text']} | Evidence: {len(cell['evidences'])}")
+
+    print("Generating HTML Visualization. Wait pls")
+    render_to_html(topics, matrix, "matrix.html")
 
 if __name__ == "__main__":
     main()
